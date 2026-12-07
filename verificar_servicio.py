@@ -8,7 +8,7 @@ from servicio.main import app
 cliente = TestClient(app)
 
 DESCRIPCION_CA01 = "Una tienda vende productos a clientes que hacen pedidos"
-MODELOS_PROPIOS = ("SolicitudBorrador", "Tabla", "Borrador", "Salud")
+MODELOS_PROPIOS = ("SolicitudBorrador", "Tabla", "Borrador", "Salud", "CampoInvalido", "ErrorRespuesta")
 
 
 def doc_1():

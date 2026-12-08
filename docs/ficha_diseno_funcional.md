@@ -54,7 +54,7 @@ Diagrama: docs/diagrama_arquitectura.png
 Horas disponibles: 40 h
 Margen de imprevistos: 8 h
 - H1 (4.5 h): Servicio FastAPI con el endpoint que recibe la descripción y devuelve el borrador. Cubre: RF-01. Se comprueba con: CA-01, CA-02.
-- H2 (4.5 h): Servicio y PostgreSQL empaquetados con Docker Compose y healthcheck. Cubre: RNF-03. Se comprueba con: CA-09.
+- H2 (4.5 h): Servicio y PostgreSQL empaquetados con Docker Compose y healthcheck, con un README mínimo de arranque. Cubre: RNF-03. Se comprueba con: CA-09.
 - H3 (1 h): Recuperación de buenas prácticas con citas desde el índice persistido. Cubre: RF-02. Se comprueba con: CA-03.
 - H4 (3 h): Esquema JSON en el formato declarado. Cubre: RF-03. Se comprueba con: CA-04.
 - H5 (6 h): Ejecución del script de creación en PostgreSQL con informe de éxito o error. Cubre: RF-04. Se comprueba con: CA-05, CA-06.

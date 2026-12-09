@@ -1,0 +1,9 @@
+.git
+.venv
+.venv-viejo
+__pycache__
+**/__pycache__
+*.pyc
+.env
+tests
+docs

@@ -92,6 +92,7 @@ CASOS = [
 
 
 def ejecutar_caso(cliente, caso):
+    """Envia el caso con cualquier cliente que tenga .request()."""
     if "contenido" in caso:
         r = cliente.request(
             caso["metodo"],
@@ -100,7 +101,8 @@ def ejecutar_caso(cliente, caso):
             headers={"Content-Type": "application/json"},
         )
     else:
-        r = cliente.request(caso["metodo"], caso["ruta"], json=caso.get("json"))
-    contiene = caso["contiene"] in r.text
-    ok = r.status_code == caso["estado"] and contiene
-    return ok, f"estado {r.status_code} (esperado {caso['estado']}); contiene {caso['contiene']!r}: {contiene}"
+        r = cliente.request(
+            caso["metodo"], caso["ruta"], json=caso.get("json")
+        )
+    ok = r.status_code == caso["estado"] and caso["contiene"] in r.text
+    return ok, r.status_code, r.text

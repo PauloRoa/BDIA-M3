@@ -7,7 +7,10 @@ from servicio.main import app
 cliente = TestClient(app, raise_server_exceptions=False)
 
 
-@pytest.mark.parametrize("caso", CASOS, ids=[caso["id"] for caso in CASOS])
+@pytest.mark.parametrize("caso", CASOS, ids=[c["id"] for c in CASOS])
 def test_caso(caso):
-    ok, evidencia = ejecutar_caso(cliente, caso)
-    assert ok, f"{caso['id']}: {evidencia}"
+    ok, estado, cuerpo = ejecutar_caso(cliente, caso)
+    assert ok, (
+        f"{caso['id']}: esperado {caso['estado']} con "
+        f"{caso['contiene']!r}, obtenido {estado}: {cuerpo[:80]}"
+    )

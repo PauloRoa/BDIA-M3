@@ -63,7 +63,7 @@ def sin_claves():
 def casos_pasan():
     with httpx2.Client(base_url=BASE, timeout=10) as cliente:
         resultados = [ejecutar_caso(cliente, c) for c in CASOS]
-    bien = sum(1 for r in resultados if r[0])
+    bien = sum(1 for ok, _, _ in resultados if ok)
     return bien == len(CASOS), f"{bien} de {len(CASOS)} casos"
 
 

@@ -4,26 +4,33 @@ import httpx2
 
 from casos import CASOS, ejecutar_caso
 
-URL_BASE = "http://127.0.0.1:8000"
-TIMEOUT = 30
 
-
-def main():
-    fallas = 0
-    try:
-        with httpx2.Client(base_url=URL_BASE, timeout=TIMEOUT) as cliente:
-            for caso in CASOS:
-                ok, evidencia = ejecutar_caso(cliente, caso)
-                print(f"{'PASA ' if ok else 'FALLA'}  {caso['id']}  {evidencia}")
-                fallas += not ok
-    except httpx2.ConnectError:
-        print(f"No se pudo conectar a {URL_BASE}. ¿Está levantado el servicio con uvicorn?")
-        sys.exit(2)
-    except httpx2.TimeoutException:
-        print(f"El servicio no respondió en {TIMEOUT} s.")
-        sys.exit(2)
-    sys.exit(1 if fallas else 0)
+def main(base_url):
+    # Health Check previo antes de ejecutar todos los casos
+    with httpx2.Client(base_url=base_url, timeout=5) as chk:
+        res = chk.get("/salud")
+        if res.status_code != 200:
+            print(f"El servicio respondió con estado {res.status_code} en /salud.")
+            return False
+    cumplidos = 0
+    with httpx2.Client(base_url=base_url, timeout=10) as cliente:
+        for caso in CASOS:
+            ok, estado, _ = ejecutar_caso(cliente, caso)
+            veredicto = "PASA " if ok else "FALLA"
+            print(
+                f"{veredicto} {caso['id']} {caso['metodo']} "
+                f"{caso['ruta']} -> esperado {caso['estado']}, "
+                f"obtenido {estado}"
+            )
+            cumplidos += 1 if ok else 0
+    print(f"\n{cumplidos} de {len(CASOS)} casos cumplidos")
+    return cumplidos == len(CASOS)
 
 
 if __name__ == "__main__":
-    main()
+    base = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
+    try:
+        resultado = main(base)
+    except httpx2.ConnectError:
+        sys.exit(f"No se pudo conectar a {base}. Arranca el servicio.")
+    sys.exit(0 if resultado else 1)

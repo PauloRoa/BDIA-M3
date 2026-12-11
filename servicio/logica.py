@@ -1,3 +1,4 @@
+from servicio import config
 from servicio.esquemas import Borrador, Salud, Tabla
 
 SIMULADA = True
@@ -19,4 +20,5 @@ def generar_borrador(descripcion: str) -> Borrador:
 
 
 def consultar_salud() -> Salud:
-    return Salud(estado="ok")
+    modelo = "configurado" if config.modelo_configurado() else "sin clave"
+    return Salud(estado="ok", entorno=config.entorno(), modelo=modelo)

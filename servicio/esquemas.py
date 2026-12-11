@@ -33,6 +33,14 @@ class Salud(BaseModel):
         description="Estado del servicio.",
         examples=["ok"],
     )
+    entorno: str = Field(
+        description="Entorno de ejecución configurado: desarrollo o produccion.",
+        examples=["desarrollo"],
+    )
+    modelo: str = Field(
+        description="Indica si la clave del modelo está configurada, sin revelarla.",
+        examples=["sin clave", "configurado"],
+    )
 
 
 class CampoInvalido(BaseModel):

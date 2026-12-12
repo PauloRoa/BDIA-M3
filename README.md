@@ -54,8 +54,9 @@ queda disponible en estas direcciones:
    contiene `clientes`, `productos` y `pedidos`.
 3. Verificación automática (requiere Python 3.13). Primero detenga la
    solución con `docker compose down`, porque el verificador la levanta y la
-   apaga por su cuenta y necesita los puertos 8000 y 8080 libres. Luego
-   instale las librerías y ejecútelo:
+   apaga por su cuenta y necesita los puertos 8000 y 8080 libres. Luego,
+   en un entorno virtual de Python (se crea con `python -m venv .venv` y se
+   activa según el sistema operativo), instale las librerías y ejecútelo:
 
    ```bash
    pip install -r requirements-dev.txt

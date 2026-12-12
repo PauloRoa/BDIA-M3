@@ -20,10 +20,15 @@ def ocultar(valor):
 
 
 def archivos():
+    # Se omiten las carpetas de entornos virtuales, que se reconocen por
+    # contener un archivo pyvenv.cfg.
+    entornos = {ruta.parent for ruta in Path(".").rglob("pyvenv.cfg")}
     for ruta in sorted(Path(".").rglob("*")):
         if not ruta.is_file() or ruta.name == ".env":
             continue
         if any(parte in IGNORADAS for parte in ruta.parts):
+            continue
+        if any(padre in entornos for padre in ruta.parents):
             continue
         yield ruta
 

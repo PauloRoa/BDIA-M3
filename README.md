@@ -63,14 +63,17 @@ queda disponible en estas direcciones:
    python verificar_stack.py
    ```
 
-   Debe terminar con "7 de 7 comprobaciones cumplidas".
-4. Búsqueda de secretos. Con las imágenes ya construidas, ejecute:
+   Debe terminar con "7 de 7 comprobaciones cumplidas". La comprobación
+   STK-6 ejecuta contra la API los casos definidos en `casos.py`.
+4. Búsqueda de secretos. Con las imágenes ya construidas, ejecute el
+   comando para cada una de las dos:
 
    ```bash
    python buscar_secretos.py asistente-soporte/api:0.3
+   python buscar_secretos.py asistente-soporte/interfaz:0.1
    ```
 
-   Debe terminar con "5 de 5 comprobaciones cumplidas".
+   Cada ejecución debe terminar con "5 de 5 comprobaciones cumplidas".
 
 ## Cómo detener
 

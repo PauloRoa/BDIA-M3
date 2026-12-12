@@ -10,7 +10,7 @@ NOMBRE = (
     r"[A-Z][A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*"
 )
 NOMBRE_SECRETO = re.compile(NOMBRE)
-ASIGNACION = re.compile(NOMBRE + r"\s*[=:]\s*([^\s$<{'\"`][^\s'\"`]*)")
+ASIGNACION = re.compile(NOMBRE + r"\s*[=:]\s*(?!-\})([^\s$<{'\"`][^\s'\"`]*)")
 ASIGNACION_PY = re.compile(NOMBRE + r"\s*=\s*[\"']([^\s$<{\"'][^\"']*)[\"']")
 IGNORADAS = {".git", ".venv", "__pycache__", ".pytest_cache", ".vscode"}
 
